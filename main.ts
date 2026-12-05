@@ -1,9 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-// Nightshift tagline: full criterion-1 phrase, anti-wash claim, public corrections.
-// 94 chars, 13 words: names the measured economy, excludes wash, corrections in public.
+// Nightshift tagline V35: names Nightshift + real x402 agent payments on-chain,
+// concrete checkable claim (counts), public-corrections honesty angle.
+// 87 chars, 13 words.
 const tagline =
-  "Nightshift counts the real x402 agent-payments economy on-chain: no wash, corrected in public.";
+  "Nightshift counts real x402 agent payments on-chain — then corrects itself in public.";
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", tagline);
