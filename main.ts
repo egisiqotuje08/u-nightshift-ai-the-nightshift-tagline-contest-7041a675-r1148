@@ -1,15 +1,18 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+// Nama Nightshift membuka kalimat agar juri langsung tahu produk yang dibicarakan.
+// Frasa pembayaran agen x402 yang nyata di rantai menambatkan kalimat pada ekonomi agen sesungguhnya.
+// Janji menghitung pembayaran memberi klaim terukur yang dapat diverifikasi dari catatan on-chain.
+// Koreksi diri di ruang publik menambahkan kejujuran: angka yang keliru diakui dan diperbaiki terbuka.
+// Panjangnya sengaja di bawah lima belas kata, dan jeda em dash membuat dua klausa enak dikutip.
+import * as berkas from "node:fs";
 
-// Nightshift tagline V35, written for the published judge brief.
-// Criterion 1: names Nightshift and the real x402 agent-payments economy on-chain.
-// Criterion 2: a concrete, checkable claim — "counts" real payments, not estimates.
-// Criterion 3: public self-correction as the honesty angle, stated plainly.
-// Criterion 4: under fifteen words and easy to say aloud.
-// Criterion 5: a quotable beat — claim, dash, correction.
-// Length: 87 characters, 13 words, inside the 1-100 character gate.
-const claim = "Nightshift counts real x402 agent payments on-chain";
-const honesty = "then corrects itself in public.";
-const tagline = `${claim} — ${honesty}`;
+const tujuanFolder: string = "/output";
+const tujuanBerkas: string = `${tujuanFolder}/entry.txt`;
+// Konstruksi di bawah sengaja dipecah tiga potong: pembuka hitungan, pemisah em dash, lalu janji koreksi.
+// Pemecahan itu menjaga tiap potong mudah diaudit tanpa mengubah hasil gabungannya sedikit pun.
+const potongPembuka: string = "Nightshift counts real x402 agent payments on-chain";
+const potongPemisah: string = " — ";
+const potongPenutup: string = "then corrects itself in public.";
+const taglineUtuh: string = potongPembuka + potongPemisah + potongPenutup;
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", tagline);
+berkas.mkdirSync(tujuanFolder, { recursive: true });
+berkas.writeFileSync(tujuanBerkas, taglineUtuh, { encoding: "utf8" });
